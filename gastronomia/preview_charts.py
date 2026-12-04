@@ -592,7 +592,9 @@ def service_composition_chart(
 ) -> alt.Chart:
     source = data[["Categoría", "Subcategoría", metric]].dropna(subset=[metric])
     categories = sorted(data["Subcategoría"].dropna().unique().tolist())
-    service_order = [value for value in SERVICE_TYPES if value in set(data["Categoría"])]
+    present = set(data["Categoría"])
+    service_order = [value for value in SERVICE_TYPES if value in present]
+    service_order.extend(sorted(present.difference(SERVICE_TYPES)))
     color_scale = alt.Scale(
         domain=categories,
         range=[CATEGORY_CHART_COLORS[index % len(CATEGORY_CHART_COLORS)] for index in range(len(categories))],
@@ -600,8 +602,7 @@ def service_composition_chart(
     y_encoding = alt.Y(
         "Categoría:N",
         title=None,
-        sort=service_order,
-        scale=alt.Scale(paddingInner=0.25, paddingOuter=0.15),
+        scale=alt.Scale(domain=service_order, paddingInner=0.25, paddingOuter=0.15),
         axis=alt.Axis(labelLimit=120, labelFontSize=11),
     )
     metric_maximum = max(1, int(source.groupby("Categoría")[metric].sum().max()))
@@ -644,7 +645,7 @@ def service_composition_chart(
         ],
     ).properties(
         width="container",
-        height=max(1, source["Categoría"].nunique()) * HORIZONTAL_BAR_STEP,
+        height=max(1, len(service_order)) * HORIZONTAL_BAR_STEP,
     ).configure(autosize=alt.AutoSizeParams(type="fit-x", contains="padding"))
 
 
