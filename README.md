@@ -14,3 +14,7 @@ python -m streamlit run gastronomia/cloud_app.py
 ```
 
 En Streamlit Community Cloud, selecciona `gastronomia/cloud_app.py` como archivo de entrada. La aplicación usa el catálogo de consulta incluido en el repositorio.
+
+## Reportes por cadena
+
+La hoja **Reporte por cadena** es la plantilla para los informes RadarUX. Consulta la [guía de estructura, cálculo y reproducción](docs/reporte-por-cadena.md).
